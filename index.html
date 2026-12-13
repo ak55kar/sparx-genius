@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sparx Genius</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #100d20;
+      color: white;
+    }
+
+    header {
+      padding: 25px 7%;
+      background: #19142e;
+    }
+
+    header h1 { color: #b69cff; }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 45px 25px;
+    }
+
+    .subjects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+    }
+
+    .subject, .sparx-box {
+      background: #211a3b;
+      border: 1px solid #44345f;
+      padding: 25px;
+      border-radius: 16px;
+    }
+
+    .subject h3, .sparx-box h2 {
+      color: #c5adff;
+    }
+
+    button {
+      background: #8b65e8;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 12px 17px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover { background: #a181f4; }
+
+    .sparx-box {
+      margin-top: 30px;
+      text-align: center;
+      background: linear-gradient(135deg, #211a3b, #302052);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>⚡ Sparx Genius</h1>
+    <p>Your personal AI learning assistant</p>
+  </header>
+
+  <main>
+    <h2>Welcome to Sparx Genius!</h2>
+    <p>Choose a subject and start learning.</p>
+
+    <section class="subjects">
+
+      <div class="subject">
+        <h3>📐 Maths</h3>
+        <p>Practise calculations.</p>
+        <button onclick="openSubject('Maths')">Open Maths</button>
+      </div>
+
+      <div class="subject">
+        <h3>🧪 Science</h3>
+        <p>Explore science topics.</p>
+        <button onclick="openSubject('Science')">Open Science</button>
+      </div>
+
+      <div class="subject">
+        <h3>📚 English</h3>
+        <p>Improve your writing.</p>
+        <button onclick="openSubject('English')">Open English</button>
+      </div>
+
+      <div class="subject">
+        <h3>🌍 Geography</h3>
+        <p>Explore our planet.</p>
+        <button onclick="openSubject('Geography')">Open Geography</button>
+      </div>
+
+    </section>
+
+    <section class="sparx-box">
+      <h2>⚡ Connect to Sparx</h2>
+      <p>Open Sparx, log in yourself, and use your learning assistant alongside your homework.</p>
+      <button onclick="openSparx()">Open Sparx</button>
+    </section>
+<section class="sparx-box">
+      <h2>🧠 Get Sparx Genius AI</h2>
+      <p>Download our Chrome extension to scan visible Sparx questions and get explanations to help you understand your homework.</p>
+<a href="./Sparx-Chrome-Extension.zip" download>
+  <button>⬇ Download Chrome Extension</button>
+</a>
+      <p style="font-size: 12px; color: #aaa5c5;">
+        Chrome extension installation required.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    function openSubject(subject) {
+      window.location.href =
+        "./subject.html?name=" + encodeURIComponent(subject);
+    }
+
+    function openSparx() {
+      window.open("https://www.sparxmaths.uk/", "_blank");
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sparx Genius - Learning</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px;
+      font-family: Arial, sans-serif;
+      background: #100d20;
+      color: white;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 40px auto;
+    }
+
+    h1 {
+      color: #b69cff;
+      font-size: 36px;
+    }
+
+    .panel {
+      background: #211a3b;
+      padding: 25px;
+      border-radius: 16px;
+      margin-top: 25px;
+      border: 1px solid #44345f;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #65518b;
+      background: #171229;
+      color: white;
+      font-size: 16px;
+    }
+
+    textarea {
+      min-height: 110px;
+    }
+
+    button {
+      background: #8b65e8;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #a181f4;
+    }
+
+    #message, #helpMessage {
+      color: #c5adff;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <button onclick="location.href='index.html'">
+      ← Back to homepage
+    </button>
+
+    <h1 id="subjectTitle">Your subject</h1>
+    <p>Welcome to your Sparx Genius learning space!</p>
+
+    <div class="panel">
+      <h2>📖 Learn a topic</h2>
+      <p>What would you like to learn?</p>
+
+      <input id="topic" placeholder="Enter a topic...">
+
+      <button onclick="startLearning()">Start learning</button>
+
+      <p id="message"></p>
+    </div>
+
+    <div class="panel">
+      <h2>✍️ Homework practice</h2>
+      <p>Enter a question you want help understanding.</p>
+
+      <textarea id="question" placeholder="Write your question here..."></textarea>
+
+      <button onclick="getHelp()">Get help</button>
+
+      <p id="helpMessage"></p>
+    </div>
+
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const subject = params.get("name") || "Learning";
+
+    document.getElementById("subjectTitle").textContent =
+      "📚 " + subject;
+
+    function startLearning() {
+      const topic = document.getElementById("topic").value.trim();
+
+      document.getElementById("message").textContent =
+        topic
+          ? "Great! Your topic is " + topic + ". AI lessons are coming soon!"
+          : "Please enter a topic first.";
+    }
+
+    function getHelp() {
+      const question = document.getElementById("question").value.trim();
+
+      document.getElementById("helpMessage").textContent =
+        question
+          ? "Your question has been entered. AI help is coming soon!"
+          : "Please write a question first.";
+    }
+  </script>
+
+</body>
+</html>
+
